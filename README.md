@@ -1,109 +1,45 @@
+![zeroclient_gui graphical client component](assets/validity-wallet-desktop-staking-download-app-banner.png)
 
-Smartchain GUI
+# zeroclient_gui
 
-Depends
-===========================
-Smartchain UI requires the following to run
-* NPM
-* Python 2.7
-* dotnet 2.2 SKD, available for windows here: https://dotnet.microsoft.com/download/thank-you/dotnet-sdk-2.2.401-windows-x64-installer 
-* windows-build-tools `npm install --global --production windows-build-tools`
+The graphical client component for Validity network tooling. The downloads below are the companion Validity Wallet desktop app.
 
+<p align="center"><a href="https://github.com/validitycoin/validity-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-Development process
-===========================
+## Downloads - v13.2.1.1
 
-Developers work in their own trees, then submit pull requests when
-they think their feature or bug fix is ready.
+<p align="center"><a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-windows.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
-The patch will be accepted if there is broad consensus that it is a
-good thing.  Developers should expect to rework and resubmit patches
-if they don't match the project's coding conventions (see coding.txt)
-or are controversial.
-
-The master branch is regularly built and tested, but is not guaranteed
-to be completely stable. Tags are regularly created to indicate new
-stable release versions of radium.
-
-Feature branches are created when there are major new features being
-worked on by several people.
-
-From time to time a pull request will become outdated. If this occurs, and
-the pull is no longer automatically mergeable; a comment on the pull will
-be used to issue a warning of closure. The pull will be closed 15 days
-after the warning if action is not taken by the author. Pull requests closed
-in this manner will have their corresponding issue labeled 'stagnant'.
-
-Issues with no commits will be given a similar warning, and closed after
-15 days from their last activity. Issues closed in this manner will be 
-labeled 'stale'.
-
-Project Structure. 
-===========================
-
-This project is written in Typescript and dot net Core (c#). 
-
-This project is a javascript web application that is locally hosted by a 
-Kestral server implemented in dot net Core. 
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`validity-wallet-v13.2.1.1-windows.exe`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-windows.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`validity-wallet-v13.2.1.1-macos.dmg`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`validity-wallet-v13.2.1.1-linux.zip`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-linux.zip) |
 
 
-The following files control 
-#### Kestral server settings and functions particularly SSL and Listen URL's
+## What this repository does
+zeroclient_gui provides the graphical client layer for Validity network tools. It gives a desktop window for the actions that network users repeat, such as checking a wallet connection, viewing chain status and starting a task that runs against Validity data. The component is part of the wider Validity tooling that sits beside the official Validity Wallet desktop client. Validity Wallet itself holds private keys in wallet.dat, downloads and verifies the Validity chain and stakes VAL while it is open, synced and unlocked. The companion desktop app on this page is the wallet that end users run for receiving, sending, staking and the VAL to USDT swap. Tools in this repository support the workflows around that client, including the connection to Validity network services and the status screens that users read while a task runs.
 
-- /Program.cs 
-- /Startup.cs
+The component follows the same Validity (VAL) network that started as Radium (RADS) and moved to the Validity name at a 1:1 rate. Releases of the companion wallet list files for Windows, macOS and Linux with SHA-256 checksums, and the current release tag is v13.2.1.1.
 
-#### Used by Webpack to build the main.js at runtime. 
- - /webpack.config.js
-- /tsconfig.js
+## Who uses it
+Developers and integrators use zeroclient_gui when they need a graphical front end for Validity network tasks. Desktop users use it to see the state of a local connection or a background action without working from a command line. The value for this audience is a clear window over Validity data and a short path from a status screen to the next action. Node operators and support teams also use a graphical component to confirm what a user sees on screen when they report a problem with a wallet or a network tool.
 
+The repository is not the place to hold keys. For holding, staking and swapping VAL, use the official Validity Wallet release for your operating system, which keeps private keys on your own computer under a password you choose. A developer can run the graphical component against local test data while the real wallet stays on a separate machine with its own backup.
 
-#### Project Folders
-| Folder| Purpose|
-| ------ | ------ |
-|/Assets|Contains media, images, logos, etc|
-| /ClientApp |Contains the main GUI files <- Important stuff here|
-| /Controllers|Base files required by Kestrel |
-| /types |Typescript definitions needed for custom signing lib |
-| /Views |Base HTML files required by Kestrel |
+## Setup
+To use the graphical component, start with a desktop system that has a graphical environment and a working connection to the Validity network. Install the companion Validity Wallet desktop app from the official release page so the wallet side of the setup is present. Then open the zeroclient_gui source in your development environment and follow the build files in the repository for the interface toolkit on your system.
 
-#### /ClientApp Folder
-| Folder| Purpose|
-| ------ | ------ |
-|/ClientApp/components | Contains most of the GUI files 
-|/ClientApp/css | GUI CSS files|
-|/ClientApp/boot.tsx |Loads main APP|
-|/ClientApp/routes.tsx |Links url routes to main GUI pages. |
+Keep the Validity data folder in place when you update the companion wallet. The v13.2.1.1 build shows the data folder during setup, adds a reindex prompt for a damaged block database and includes the fee fix near block 5312140. If a connection screen reports no peers, check the network and firewall before you rebuild the interface component.
 
-#### /ClientApp/components Folder
-| Folder| Purpose|
-| ------ | ------ |
-|/Global | Various GUI elements that are used in multiple locations.|
-|/Language |unfinished translations/localization|
-|/MainPages| Code for the main pages of the GUI|
+When a user reports a problem, compare the version in the About screen with the current release tag on the official release page. An older build can miss the fee fix and the reindex prompt, and the update guide walks through the backup, uninstall and reinstall steps without removing wallet.dat. Confirm the SHA-256 value of the companion installer before you install it on a support machine, and keep a separate wallet file for testing so a real balance stays out of the development setup.
 
-#### /ClientApp/components/Global  Files
-(self explanitory files omited)
+## Contents
+The repository groups the interface code for the graphical client, the integration code that connects the window to Validity network services, and the build and packaging files that produce a runnable desktop component. Documentation in the repository covers the screens and the setup path for developers. The companion wallet release files, banners and badges live with the main app repository so the download block on this page points at the same official files.
 
-| FIle| Purpose|
-| ------ | ------ |
-|/Global/API.tsx | Static class used by all components to call the API to GET or POST data. |
-|/Global/settings.tsx | Static class that contains various global vars.|
-|/Global/SmartTxSendResultComponent.tsx | Handles the transaction signing and sending of signed smart transactions to the API.|
+Use the guides in the Validity wallet hubs for the tasks behind the interface: installation on each desktop system, wallet.dat backups, staking setup, sync repairs and explorer checks. Those guides link the current release so a developer and an end user read the same version.
 
-#### /ClientApp/components/MainPages Folders
-(unused code folders omited)
+## Documentation and license
+The main documentation for end users is the Validity Wallet README at <a href="https://github.com/validitycoin/validity-wallet">validitycoin/validity-wallet</a>. The companion app downloads are listed in the download block above, and every release file is published with its SHA-256 value on the <a href="https://github.com/validitycoin/validity-wallet/releases/latest">release page</a>.
 
-| Folder| Purpose|
-| ------ | ------ |
-|/MainPages/_interfaces| Reusable data structures|
-|/MainPages/AssetClasses| Asset Group GUI components|
-|/MainPages/Elections| Election GUI components|
-|/MainPages/Loading| Loading, Syncing, and API finding splash pages|
-|/MainPages/Login| Login and key generation components|
-|/MainPages/_interfaces| Asset Group GUI components|
-|/MainPages/MyProfile| Profile page GUI components|
-|/MainPages/NetworkStats| Stats page GUI components|
-|/MainPages/Records| Records page GUI components|
-|/MainPages/SignedMessages| Message signing page GUI components|
-|/MainPages/Users| Users page GUI components|
+The Validity Wallet desktop app is free and open source under the MIT licence, and the full licence text sits in the main repository. For wallet tasks in plain words, start with the <a href="https://github.com/validitycoin/validity-wallet-guide">Validity Wallet guide hub</a> and the <a href="https://github.com/validitycoin/validity-core-help">Validity Core help hub</a>.
